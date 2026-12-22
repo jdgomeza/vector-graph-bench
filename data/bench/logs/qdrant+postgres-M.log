@@ -1,0 +1,77 @@
+ Network docker_default Creating 
+ Volume docker_qdrant Creating 
+ Volume docker_pg Creating 
+ Volume docker_qdrant Created 
+ Volume docker_pg Created 
+ Network docker_default Created 
+ Container bench-postgres Creating 
+ Container bench-qdrant Creating 
+ Container bench-postgres Created 
+ Container bench-qdrant Created 
+ Container bench-qdrant Starting 
+ Container bench-postgres Starting 
+ Container bench-qdrant Started 
+ Container bench-postgres Started 
+I1216 18:59:38.721641 216773448 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(5, generation: 1)
+I1216 18:59:38.744071 216773486 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(5, generation: 1)
+I1216 18:59:38.746466 216773523 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(5, generation: 1)
+I1216 18:59:38.749152 216773562 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(5, generation: 1)
+I1216 18:59:38.773705 216773601 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(5, generation: 1)
+{"engine": "qdrant+postgres", "version": "qdrant 1.20.4 + pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "M", "mem_limit": "16g", "cpus": "8", "workload": "vector", "step": "vector_load", "seconds": 15.12, "n": 678938, "at": "2026-12-16 18:59:53", "host": "laptop arm64"}
+I1216 19:01:41.934839 216773032 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1216 19:02:19.166563 216773032 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+{"engine": "qdrant+postgres", "version": "qdrant 1.20.4 + pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "M", "mem_limit": "16g", "cpus": "8", "workload": "vector", "step": "vector_index", "seconds": 172.76, "m": 16, "ef_construction": 128, "at": "2026-12-16 19:02:46", "host": "laptop arm64"}
+I1216 19:02:46.675570 216773032 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+{"engine": "qdrant+postgres", "version": "qdrant 1.20.4 + pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "M", "mem_limit": "16g", "cpus": "8", "workload": "vector", "step": "knn", "k": 10, "ef": 40, "recall": 0.9878, "p50_ms": 1.792, "p95_ms": 2.413, "p99_ms": 2.871, "mean_ms": 1.919, "qps_1": 521.1, "at": "2026-12-16 19:02:48", "host": "laptop arm64"}
+I1216 19:02:49.731824 216773032 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+{"engine": "qdrant+postgres", "version": "qdrant 1.20.4 + pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "M", "mem_limit": "16g", "cpus": "8", "workload": "vector", "step": "knn", "k": 10, "ef": 100, "recall": 0.9967, "p50_ms": 3.131, "p95_ms": 3.822, "p99_ms": 5.09, "mean_ms": 3.215, "qps_1": 311.0, "at": "2026-12-16 19:02:51", "host": "laptop arm64"}
+I1216 19:02:52.778334 216773032 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1216 19:02:55.840126 216773032 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+{"engine": "qdrant+postgres", "version": "qdrant 1.20.4 + pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "M", "mem_limit": "16g", "cpus": "8", "workload": "vector", "step": "knn", "k": 10, "ef": 200, "recall": 0.9993, "p50_ms": 5.008, "p95_ms": 5.96, "p99_ms": 7.212, "mean_ms": 5.08, "qps_1": 196.9, "at": "2026-12-16 19:02:57", "host": "laptop arm64"}
+I1216 19:02:58.890069 216773032 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1216 19:03:00.938607 216773032 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+{"engine": "qdrant+postgres", "version": "qdrant 1.20.4 + pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "M", "mem_limit": "16g", "cpus": "8", "workload": "vector", "step": "knn", "k": 100, "ef": 200, "recall": 0.9974, "p50_ms": 5.625, "p95_ms": 6.978, "p99_ms": 8.017, "mean_ms": 5.687, "at": "2026-12-16 19:03:03", "host": "laptop arm64"}
+I1216 19:03:03.991392 216773032 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+{"engine": "qdrant+postgres", "version": "qdrant 1.20.4 + pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "M", "mem_limit": "16g", "cpus": "8", "workload": "vector", "step": "knn_concurrent", "k": 10, "ef": 100, "threads": 8, "qps": 990.3, "at": "2026-12-16 19:03:06", "host": "laptop arm64"}
+I1216 19:03:07.075062 216773032 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+{"engine": "qdrant+postgres", "version": "qdrant 1.20.4 + pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "M", "mem_limit": "16g", "cpus": "8", "workload": "vector", "step": "knn_filter", "filter": "finding", "k": 10, "ef": 100, "selectivity": 0.4909, "recall": 0.9795, "p50_ms": 2.944, "p95_ms": 3.85, "p99_ms": 4.512, "mean_ms": 3.043, "at": "2026-12-16 19:03:09", "host": "laptop arm64"}
+I1216 19:03:10.115631 216773032 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+{"engine": "qdrant+postgres", "version": "qdrant 1.20.4 + pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "M", "mem_limit": "16g", "cpus": "8", "workload": "vector", "step": "knn_filter", "filter": "gap", "k": 10, "ef": 100, "selectivity": 0.0403, "recall": 0.9981, "p50_ms": 2.157, "p95_ms": 3.007, "p99_ms": 3.865, "mean_ms": 2.244, "at": "2026-12-16 19:03:11", "host": "laptop arm64"}
+I1216 19:03:13.153261 216773032 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+{"engine": "qdrant+postgres", "version": "qdrant 1.20.4 + pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "M", "mem_limit": "16g", "cpus": "8", "workload": "vector", "step": "knn_filter", "filter": "gap_2024", "k": 10, "ef": 100, "selectivity": 0.0137, "recall": 0.9786, "p50_ms": 2.151, "p95_ms": 2.984, "p99_ms": 3.681, "mean_ms": 2.251, "at": "2026-12-16 19:03:14", "host": "laptop arm64"}
+I1216 19:03:16.202807 216773032 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1216 19:03:19.257547 216773032 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1216 19:03:22.303826 216773032 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1216 19:03:24.337303 216773032 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1216 19:03:27.376650 216773032 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1216 19:03:30.418569 216773032 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1216 19:03:32.461474 216773032 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+{"engine": "qdrant+postgres", "version": "qdrant 1.20.4 + pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "M", "mem_limit": "16g", "cpus": "8", "workload": "vector", "step": "range", "t": 0.8, "cap": 2048, "precision": 1.0, "recall": 1.0, "p50_ms": 17.819, "p95_ms": 21.387, "p99_ms": 23.555, "mean_ms": 17.806, "mode": "query_points(score_threshold=t, limit=cap)", "at": "2026-12-16 19:03:32", "host": "laptop arm64"}
+{"engine": "qdrant+postgres", "version": "qdrant 1.20.4 + pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "M", "mem_limit": "16g", "cpus": "8", "workload": "vector", "step": "vector_storage", "bytes": 3349186588, "at": "2026-12-16 19:03:33", "host": "laptop arm64"}
+I1216 19:04:02.033342 216786632 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(5, generation: 1)
+{"engine": "qdrant+postgres", "version": "qdrant 1.20.4 + pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "M", "mem_limit": "16g", "cpus": "8", "workload": "graph", "step": "graph_load", "seconds": 32.23, "nodes": 2613164, "edges": 12521432, "at": "2026-12-16 19:04:05", "host": "laptop arm64"}
+{"engine": "qdrant+postgres", "version": "qdrant 1.20.4 + pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "M", "mem_limit": "16g", "cpus": "8", "workload": "graph", "step": "graph_index", "seconds": 11.36, "at": "2026-12-16 19:04:16", "host": "laptop arm64"}
+{"engine": "qdrant+postgres", "version": "qdrant 1.20.4 + pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "M", "mem_limit": "16g", "cpus": "8", "workload": "graph", "step": "khop2", "n": 200, "correct": 1.0, "timeouts": 0, "p50_ms": 0.723, "p95_ms": 3.209, "p99_ms": 7.373, "mean_ms": 39.011, "at": "2026-12-16 19:04:24", "host": "laptop arm64"}
+{"engine": "qdrant+postgres", "version": "qdrant 1.20.4 + pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "M", "mem_limit": "16g", "cpus": "8", "workload": "graph", "step": "path", "n": 200, "correct": 1.0, "timeouts": 0, "p50_ms": 317.717, "p95_ms": 621.883, "p99_ms": 898.215, "mean_ms": 323.948, "at": "2026-12-16 19:05:29", "host": "laptop arm64"}
+{"engine": "qdrant+postgres", "version": "qdrant 1.20.4 + pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "M", "mem_limit": "16g", "cpus": "8", "workload": "graph", "step": "expand", "n": 200, "correct": 1.0, "timeouts": 0, "p50_ms": 37.961, "p95_ms": 40.012, "p99_ms": 40.654, "mean_ms": 38.136, "at": "2026-12-16 19:05:36", "host": "laptop arm64"}
+{"engine": "qdrant+postgres", "version": "qdrant 1.20.4 + pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "M", "mem_limit": "16g", "cpus": "8", "workload": "graph", "step": "answered", "seconds": 0.892, "correct": true, "result": 152010, "at": "2026-12-16 19:05:37", "host": "laptop arm64"}
+{"engine": "qdrant+postgres", "version": "qdrant 1.20.4 + pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "M", "mem_limit": "16g", "cpus": "8", "workload": "graph", "step": "independent", "seconds": 5.927, "correct": true, "result": 307452, "at": "2026-12-16 19:05:43", "host": "laptop arm64"}
+{"engine": "qdrant+postgres", "version": "qdrant 1.20.4 + pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "M", "mem_limit": "16g", "cpus": "8", "workload": "graph", "step": "pagerank", "unsupported": "AGE has no built-in PageRank", "at": "2026-12-16 19:05:43", "host": "laptop arm64"}
+{"engine": "qdrant+postgres", "version": "qdrant 1.20.4 + pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "M", "mem_limit": "16g", "cpus": "8", "workload": "graph", "step": "wcc", "unsupported": "AGE has no built-in WCC", "at": "2026-12-16 19:05:43", "host": "laptop arm64"}
+{"engine": "qdrant+postgres", "version": "qdrant 1.20.4 + pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "M", "mem_limit": "16g", "cpus": "8", "workload": "graph", "step": "graph_storage", "bytes": 6248777756, "at": "2026-12-16 19:05:43", "host": "laptop arm64"}
+{"engine": "qdrant+postgres", "version": "qdrant 1.20.4 + pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "M", "mem_limit": "16g", "cpus": "8", "workload": "hybrid", "step": "hybrid", "n": 200, "recall": 0.9948, "timeouts": 0, "p50_ms": 4.135, "p95_ms": 5.159, "p99_ms": 5.706, "mean_ms": 4.251, "mode": "graph lookup (own + cited/citing papers) then Qdrant query with must_not", "at": "2026-12-16 19:05:44", "host": "laptop arm64"}
+{"engine": "qdrant+postgres", "version": "qdrant 1.20.4 + pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "M", "mem_limit": "16g", "cpus": "8", "workload": "all", "step": "peak_memory", "peak_bytes": 6447819652, "limit_bytes": 34359738368, "peak_by_container": {"bench-qdrant": 4146790924, "bench-postgres": 5361192927}, "at": "2026-12-16 19:05:44", "host": "laptop arm64"}
+ Container bench-qdrant Stopping 
+ Container bench-postgres Stopping 
+ Container bench-qdrant Stopped 
+ Container bench-qdrant Removing 
+ Container bench-qdrant Removed 
+ Container bench-postgres Stopped 
+ Container bench-postgres Removing 
+ Container bench-postgres Removed 
+ Volume docker_pg Removing 
+ Network docker_default Removing 
+ Volume docker_qdrant Removing 
+ Network docker_default Removed 
+ Volume docker_pg Removed 
+ Volume docker_qdrant Removed 

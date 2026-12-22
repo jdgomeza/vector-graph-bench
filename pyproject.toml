@@ -1,0 +1,34 @@
+[project]
+name = "vector-graph-bench"
+version = "0.1.0"
+description = "Vector + graph database benchmark on your own data, with the architecture study that used it"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.13"
+# Pinned to the versions that produced the published results.
+dependencies = [
+    "duckdb==2.0.0",
+    "polars==2.1.0",
+    "numpy==2.5.4",
+]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+bench = [
+    "falkordb==1.8.2",
+    "httpx==0.28.1",
+    "ladybug==0.23.1",
+    "lancedb==0.42.1",
+    "pgvector==0.5.1",
+    "psycopg[binary]==3.3.10",
+    "pyarrow==26.0.1",
+    "qdrant-client==1.20.1",
+    "redis==8.2.1",
+    "surrealdb==3.0.0",
+]
+gt = [
+    "torch==2.15.0",
+    "scipy==1.18.1",
+]

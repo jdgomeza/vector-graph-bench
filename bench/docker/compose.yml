@@ -1,0 +1,100 @@
+# One engine at a time:  MEM=12g CPUS=8 docker compose -f bench/docker/compose.yml --profile <engine> up -d
+# Every service gets the same memory and CPU cap; data lives in a named volume so disk use is measurable.
+x-limits: &limits
+  mem_limit: ${MEM:-12g}
+  memswap_limit: ${MEM:-12g}   # no swap: hitting the cap is an OOM, not a slowdown
+  cpus: ${CPUS:-8}
+
+services:
+  postgres:
+    profiles: [postgres]
+    build: ./postgres
+    image: bench/postgres:pg18-vector1.0.0-age1.8.0
+    container_name: bench-postgres
+    <<: *limits
+    shm_size: ${PG_SHM:-6g}   # parallel HNSW build puts maintenance_work_mem in shared memory
+    environment: {POSTGRES_PASSWORD: bench, POSTGRES_DB: bench}
+    command: >
+      postgres -c shared_buffers=${PG_SHARED_BUFFERS:-3GB} -c maintenance_work_mem=${PG_MWM:-4GB}
+      -c max_parallel_maintenance_workers=7 -c max_parallel_workers=8 -c work_mem=64MB
+      -c effective_cache_size=8GB -c max_wal_size=8GB -c synchronous_commit=off
+      -c shared_preload_libraries=age -c jit=off
+    ports: ["127.0.0.1:55432:5432"]
+    volumes: [pg:/var/lib/postgresql, ../../data/bench:/tmp/age:ro]   # AGE 1.8 loads files only from under /tmp/age
+
+  falkordb:
+    profiles: [falkordb]
+    image: falkordb/falkordb:6.4.0
+    container_name: bench-falkordb
+    <<: *limits
+    environment:
+      REDIS_ARGS: "--maxmemory-policy noeviction --save '' --appendonly no --proto-max-bulk-len 1gb"
+      FALKORDB_ARGS: "THREAD_COUNT 8 TIMEOUT_MAX 0 TIMEOUT_DEFAULT 0"
+    ports: ["127.0.0.1:56379:6379"]
+    volumes: [falkordb:/var/lib/falkordb/data]
+
+  arcadedb:
+    profiles: [arcadedb]
+    image: arcadedata/arcadedb:26.12.1
+    container_name: bench-arcadedb
+    <<: *limits
+    environment:
+      ARCADEDB_OPTS_MEMORY: "-Xms${ARCADE_HEAP:-7g} -Xmx${ARCADE_HEAP:-7g}"
+      ARCADEDB_SETTINGS: >-
+        -Darcadedb.server.rootPassword=benchbench
+        -Darcadedb.server.plugins=Bolt:com.arcadedb.bolt.BoltProtocolPlugin
+    ports: ["127.0.0.1:52480:2480", "127.0.0.1:57688:7687"]
+    volumes: [arcadedb:/home/arcadedb/databases]
+
+  surrealdb:
+    profiles: [surrealdb]
+    image: surrealdb/surrealdb:v4.1.0
+    container_name: bench-surrealdb
+    <<: *limits
+    user: root
+    command: start --log info --user root --pass bench surrealkv:/data/bench.db
+    ports: ["127.0.0.1:58000:8000"]
+    volumes: [surrealdb:/data]
+
+  qdrant:
+    profiles: [qdrant]
+    image: qdrant/qdrant:v1.20.4
+    container_name: bench-qdrant
+    <<: *limits
+    ports: ["127.0.0.1:56333:6333", "127.0.0.1:56334:6334"]
+    volumes: [qdrant:/qdrant/storage]
+
+  neo4j:
+    profiles: [neo4j]
+    image: neo4j:2026.11.0-community
+    container_name: bench-neo4j
+    <<: *limits
+    environment:
+      NEO4J_AUTH: neo4j/benchbench
+      NEO4J_PLUGINS: '["graph-data-science"]'
+      NEO4J_server_memory_heap_max__size: ${NEO4J_HEAP:-5g}
+      NEO4J_server_memory_pagecache_size: ${NEO4J_PAGECACHE:-4g}
+    ports: ["127.0.0.1:57474:7474", "127.0.0.1:57687:7687"]
+    volumes: [neo4j:/data, ../../data/bench:/import:ro]
+
+  memgraph:
+    profiles: [memgraph]
+    image: memgraph/memgraph-mage:3.15.0
+    container_name: bench-memgraph
+    <<: *limits
+    command: ["--memory-limit=${MG_LIMIT_MB:-11000}", "--storage-mode=IN_MEMORY_ANALYTICAL", "--log-level=WARNING"]
+    ports: ["127.0.0.1:57689:7687"]
+    volumes: [memgraph:/var/lib/memgraph, ../../data/bench:/import:ro]
+
+  # Embedded engines (LanceDB, LadybugDB, DuckDB VSS/DuckPGQ, FAISS) run the adapter inside this capped container.
+  embedded:
+    profiles: [embedded]
+    image: ghcr.io/astral-sh/uv:python3.13-trixie-slim
+    container_name: bench-embedded
+    <<: *limits
+    working_dir: /work
+    environment: {UV_PROJECT_ENVIRONMENT: /venv, UV_CACHE_DIR: /cache}
+    command: sleep infinity
+    volumes: [../..:/work, embedded-venv:/venv, embedded-cache:/cache, embedded-data:/scratch]
+
+volumes: {pg: {}, falkordb: {}, arcadedb: {}, surrealdb: {}, qdrant: {}, neo4j: {}, memgraph: {}, embedded-venv: {}, embedded-cache: {}, embedded-data: {}}

@@ -1,0 +1,86 @@
+ Network docker_default Creating 
+ Volume docker_surrealdb Creating 
+ Volume docker_surrealdb Created 
+ Network docker_default Created 
+ Container bench-surrealdb Creating 
+ Container bench-surrealdb Created 
+ Container bench-surrealdb Starting 
+ Container bench-surrealdb Started 
+{"engine": "surrealdb", "version": "surrealdb surrealdb-4.1.0", "tier": "M", "mem_limit": "16g", "cpus": "8", "workload": "vector", "step": "vector_load", "seconds": 192.64, "n": 678938, "at": "2026-12-16 18:27:43", "host": "laptop arm64"}
+{"engine": "surrealdb", "version": "surrealdb surrealdb-4.1.0", "tier": "M", "mem_limit": "16g", "cpus": "8", "workload": "vector", "step": "vector_index", "seconds": 421.1, "m": 16, "ef_construction": 128, "at": "2026-12-16 18:34:45", "host": "laptop arm64"}
+{"engine": "surrealdb", "version": "surrealdb surrealdb-4.1.0", "tier": "M", "mem_limit": "16g", "cpus": "8", "workload": "vector", "step": "knn", "k": 10, "ef": 40, "recall": 0.982, "p50_ms": 2.777, "p95_ms": 3.784, "p99_ms": 4.625, "mean_ms": 2.875, "qps_1": 347.8, "at": "2026-12-16 18:34:48", "host": "laptop arm64"}
+{"engine": "surrealdb", "version": "surrealdb surrealdb-4.1.0", "tier": "M", "mem_limit": "16g", "cpus": "8", "workload": "vector", "step": "knn", "k": 10, "ef": 100, "recall": 0.992, "p50_ms": 3.949, "p95_ms": 5.3, "p99_ms": 7.04, "mean_ms": 4.024, "qps_1": 248.5, "at": "2026-12-16 18:34:52", "host": "laptop arm64"}
+{"engine": "surrealdb", "version": "surrealdb surrealdb-4.1.0", "tier": "M", "mem_limit": "16g", "cpus": "8", "workload": "vector", "step": "knn", "k": 10, "ef": 200, "recall": 0.9956, "p50_ms": 5.88, "p95_ms": 7.923, "p99_ms": 9.19, "mean_ms": 5.944, "qps_1": 168.2, "at": "2026-12-16 18:34:58", "host": "laptop arm64"}
+{"engine": "surrealdb", "version": "surrealdb surrealdb-4.1.0", "tier": "M", "mem_limit": "16g", "cpus": "8", "workload": "vector", "step": "knn", "k": 100, "ef": 200, "recall": 0.9808, "p50_ms": 8.255, "p95_ms": 10.8, "p99_ms": 12.546, "mean_ms": 8.385, "at": "2026-12-16 18:35:07", "host": "laptop arm64"}
+{"engine": "surrealdb", "version": "surrealdb surrealdb-4.1.0", "tier": "M", "mem_limit": "16g", "cpus": "8", "workload": "vector", "step": "knn_concurrent", "k": 10, "ef": 100, "threads": 8, "qps": 1628.6, "at": "2026-12-16 18:35:09", "host": "laptop arm64"}
+{"engine": "surrealdb", "version": "surrealdb surrealdb-4.1.0", "tier": "M", "mem_limit": "16g", "cpus": "8", "workload": "vector", "step": "knn_filter", "filter": "finding", "k": 10, "ef": 100, "selectivity": 0.4909, "recall": 0.994, "p50_ms": 34.027, "p95_ms": 72.309, "p99_ms": 104.003, "mean_ms": 40.049, "at": "2026-12-16 18:35:51", "host": "laptop arm64"}
+{"engine": "surrealdb", "version": "surrealdb surrealdb-4.1.0", "tier": "M", "mem_limit": "16g", "cpus": "8", "workload": "vector", "step": "knn_filter", "filter": "gap", "k": 10, "ef": 100, "selectivity": 0.0403, "recall": 0.9986, "p50_ms": 85.652, "p95_ms": 189.496, "p99_ms": 244.613, "mean_ms": 94.812, "at": "2026-12-16 18:37:31", "host": "laptop arm64"}
+{"engine": "surrealdb", "version": "surrealdb surrealdb-4.1.0", "tier": "M", "mem_limit": "16g", "cpus": "8", "workload": "vector", "step": "knn_filter", "filter": "gap_2024", "k": 10, "ef": 100, "selectivity": 0.0137, "recall": 0.9994, "p50_ms": 195.536, "p95_ms": 381.519, "p99_ms": 484.04, "mean_ms": 206.234, "at": "2026-12-16 18:41:09", "host": "laptop arm64"}
+{"engine": "surrealdb", "version": "surrealdb surrealdb-4.1.0", "tier": "M", "mem_limit": "16g", "cpus": "8", "workload": "vector", "step": "range", "t": 0.8, "cap": 2048, "precision": 1.0, "recall": 0.9998522131086972, "p50_ms": 70.126, "p95_ms": 96.509, "p99_ms": 105.483, "mean_ms": 71.116, "mode": "knn(cap) + distance cut", "at": "2026-12-16 18:42:24", "host": "laptop arm64"}
+{"engine": "surrealdb", "version": "surrealdb surrealdb-4.1.0", "tier": "M", "mem_limit": "16g", "cpus": "8", "workload": "vector", "step": "vector_storage", "bytes": 11634545491, "at": "2026-12-16 18:42:24", "host": "laptop arm64"}
+{"engine": "surrealdb", "version": "surrealdb surrealdb-4.1.0", "tier": "M", "mem_limit": "16g", "cpus": "8", "workload": "all", "step": "peak_memory", "peak_bytes": 17136919511, "limit_bytes": 17179869184, "at": "2026-12-16 18:46:43", "host": "laptop arm64"}
+ Container bench-surrealdb Stopping 
+ Container bench-surrealdb Stopped 
+ Container bench-surrealdb Removing 
+ Container bench-surrealdb Removed 
+ Network docker_default Removing 
+ Volume docker_surrealdb Removing 
+ Volume docker_surrealdb Removed 
+ Network docker_default Removed 
+Traceback (most recent call last):
+  File "./.venv/lib/python3.13/site-packages/websockets/protocol.py", line 584, in parse
+    raise EOFError("unexpected end of stream")
+EOFError: unexpected end of stream
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "./.venv/lib/python3.13/site-packages/surrealdb/connections/blocking_ws.py", line 1643, in _stream_pump
+    data = self.socket.recv(timeout=poll)
+  File "./.venv/lib/python3.13/site-packages/websockets/sync/connection.py", line 354, in recv
+    raise self.close_exc
+websockets.exceptions.ConnectionClosedError: no close frame received or sent
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "./bench/run.py", line 194, in <module>
+    finally:
+    ^^
+  File "./bench/run.py", line 185, in main
+    compose(profile, "down", "-v", mem=a.mem, cpus=a.cpus)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./bench/run.py", line 115, in graph_suite
+    def graph_suite(eng, tier, base):
+    
+  File "./bench/engines/surrealdb.py", line 133, in load_graph
+    self._q(f"INSERT RELATION INTO {name} $rows RETURN NONE", {"rows": batch}, wait=None)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./bench/engines/surrealdb.py", line 72, in _q
+    return self.db.query(sql, vars).execute()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "./.venv/lib/python3.13/site-packages/surrealdb/connections/builders.py", line 2331, in execute
+    return cast("list[Value]", self._run_once())
+                               ~~~~~~~~~~~~~~^^
+  File "./.venv/lib/python3.13/site-packages/surrealdb/connections/builders.py", line 2345, in _run_once
+    response = self._executor(self._query, self._variables)
+  File "./.venv/lib/python3.13/site-packages/surrealdb/connections/builders.py", line 1197, in __call__
+    return self._run(query, params)
+           ~~~~~~~~~^^^^^^^^^^^^^^^
+  File "./.venv/lib/python3.13/site-packages/surrealdb/connections/blocking_ws.py", line 1871, in _executor
+    return self.query_raw(query, params, session_id=session_id, txn_id=txn_id)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./.venv/lib/python3.13/site-packages/surrealdb/connections/blocking_ws.py", line 1508, in query_raw
+    )._collect()  # pyright: ignore[reportPrivateUsage]
+      ~~~~~~~~^^
+  File "./.venv/lib/python3.13/site-packages/surrealdb/streaming.py", line 1567, in _collect
+    payload = self._next_payload(frames, deadline)
+  File "./.venv/lib/python3.13/site-packages/surrealdb/streaming.py", line 1620, in _next_payload
+    self._pump(_SYNC_PUMP_SLICE)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "./.venv/lib/python3.13/site-packages/surrealdb/streaming.py", line 1644, in _pump
+    self._ops.pump(timeout)
+    ~~~~~~~~~~~~~~^^^^^^^^^
+  File "./.venv/lib/python3.13/site-packages/surrealdb/connections/blocking_ws.py", line 1652, in _stream_pump
+    raise error from exc
+surrealdb.errors.ConnectionUnavailableError: WebSocket connection closed while a streaming query was open: no close frame received or sent

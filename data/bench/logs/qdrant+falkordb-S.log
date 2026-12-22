@@ -1,0 +1,67 @@
+ Network docker_default Creating 
+ Volume docker_qdrant Creating 
+ Volume docker_falkordb Creating 
+ Volume docker_falkordb Created 
+ Volume docker_qdrant Created 
+ Network docker_default Created 
+ Container bench-qdrant Creating 
+ Container bench-falkordb Creating 
+ Container bench-falkordb Created 
+ Container bench-qdrant Created 
+ Container bench-qdrant Starting 
+ Container bench-falkordb Starting 
+ Container bench-qdrant Started 
+ Container bench-falkordb Started 
+I1216 18:47:57.505834 216731726 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(10, generation: 1)
+I1216 18:47:57.518437 216731764 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(10, generation: 1)
+I1216 18:47:57.520659 216731802 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(10, generation: 1)
+I1216 18:47:57.523646 216731840 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(10, generation: 1)
+I1216 18:47:57.547550 216731881 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(10, generation: 1)
+{"engine": "qdrant+falkordb", "version": "qdrant 1.20.4 + falkordb module 60400", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "vector_load", "seconds": 1.74, "n": 56334, "at": "2026-12-16 18:47:59", "host": "laptop arm64"}
+{"engine": "qdrant+falkordb", "version": "qdrant 1.20.4 + falkordb module 60400", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "vector_index", "seconds": 11.41, "m": 16, "ef_construction": 128, "at": "2026-12-16 18:48:10", "host": "laptop arm64"}
+{"engine": "qdrant+falkordb", "version": "qdrant 1.20.4 + falkordb module 60400", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn", "k": 10, "ef": 40, "recall": 0.9942, "p50_ms": 1.449, "p95_ms": 1.976, "p99_ms": 2.494, "mean_ms": 1.516, "qps_1": 659.7, "at": "2026-12-16 18:48:12", "host": "laptop arm64"}
+I1216 18:48:12.585717 216731569 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1216 18:48:14.620711 216731569 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+{"engine": "qdrant+falkordb", "version": "qdrant 1.20.4 + falkordb module 60400", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn", "k": 10, "ef": 100, "recall": 0.9993, "p50_ms": 2.359, "p95_ms": 2.911, "p99_ms": 3.684, "mean_ms": 2.42, "qps_1": 413.3, "at": "2026-12-16 18:48:14", "host": "laptop arm64"}
+I1216 18:48:17.659668 216731569 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+{"engine": "qdrant+falkordb", "version": "qdrant 1.20.4 + falkordb module 60400", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn", "k": 10, "ef": 200, "recall": 1.0, "p50_ms": 3.59, "p95_ms": 4.279, "p99_ms": 5.37, "mean_ms": 3.625, "qps_1": 275.8, "at": "2026-12-16 18:48:18", "host": "laptop arm64"}
+I1216 18:48:20.695881 216731569 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1216 18:48:22.728774 216731569 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+{"engine": "qdrant+falkordb", "version": "qdrant 1.20.4 + falkordb module 60400", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn", "k": 100, "ef": 200, "recall": 0.9996, "p50_ms": 4.015, "p95_ms": 4.953, "p99_ms": 5.514, "mean_ms": 4.076, "at": "2026-12-16 18:48:22", "host": "laptop arm64"}
+I1216 18:48:24.761885 216731569 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+{"engine": "qdrant+falkordb", "version": "qdrant 1.20.4 + falkordb module 60400", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn_concurrent", "k": 10, "ef": 100, "threads": 8, "qps": 1370.1, "at": "2026-12-16 18:48:24", "host": "laptop arm64"}
+{"engine": "qdrant+falkordb", "version": "qdrant 1.20.4 + falkordb module 60400", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn_filter", "filter": "finding", "k": 10, "ef": 100, "selectivity": 0.4187, "recall": 0.9909, "p50_ms": 1.908, "p95_ms": 2.509, "p99_ms": 2.816, "mean_ms": 1.946, "at": "2026-12-16 18:48:27", "host": "laptop arm64"}
+{"engine": "qdrant+falkordb", "version": "qdrant 1.20.4 + falkordb module 60400", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn_filter", "filter": "gap", "k": 10, "ef": 100, "selectivity": 0.0516, "recall": 1.0, "p50_ms": 1.207, "p95_ms": 1.601, "p99_ms": 1.913, "mean_ms": 1.254, "at": "2026-12-16 18:48:28", "host": "laptop arm64"}
+{"engine": "qdrant+falkordb", "version": "qdrant 1.20.4 + falkordb module 60400", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn_filter", "filter": "gap_2024", "k": 10, "ef": 100, "selectivity": 0.0149, "recall": 1.0, "p50_ms": 0.756, "p95_ms": 0.932, "p99_ms": 1.044, "mean_ms": 0.769, "at": "2026-12-16 18:48:29", "host": "laptop arm64"}
+I1216 18:48:30.840484 216731569 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1216 18:48:33.889732 216731569 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1216 18:48:36.935502 216731569 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1216 18:48:38.978178 216731569 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+{"engine": "qdrant+falkordb", "version": "qdrant 1.20.4 + falkordb module 60400", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "range", "t": 0.8, "cap": 2048, "precision": 1.0, "recall": 1.0, "p50_ms": 9.412, "p95_ms": 10.708, "p99_ms": 11.581, "mean_ms": 9.369, "mode": "query_points(score_threshold=t, limit=cap)", "at": "2026-12-16 18:48:39", "host": "laptop arm64"}
+{"engine": "qdrant+falkordb", "version": "qdrant 1.20.4 + falkordb module 60400", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "vector_storage", "bytes": 533979068, "at": "2026-12-16 18:48:39", "host": "laptop arm64"}
+{"engine": "qdrant+falkordb", "version": "qdrant 1.20.4 + falkordb module 60400", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "graph", "step": "graph_load", "seconds": 6.5, "nodes": 304756, "edges": 854422, "claims_preloaded_with_vectors": false, "at": "2026-12-16 18:48:45", "host": "laptop arm64"}
+{"engine": "qdrant+falkordb", "version": "qdrant 1.20.4 + falkordb module 60400", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "graph", "step": "graph_index", "seconds": 0.0, "at": "2026-12-16 18:48:45", "host": "laptop arm64"}
+{"engine": "qdrant+falkordb", "version": "qdrant 1.20.4 + falkordb module 60400", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "graph", "step": "khop2", "n": 200, "correct": 1.0, "timeouts": 0, "p50_ms": 0.279, "p95_ms": 0.362, "p99_ms": 0.418, "mean_ms": 0.307, "at": "2026-12-16 18:48:45", "host": "laptop arm64"}
+{"engine": "qdrant+falkordb", "version": "qdrant 1.20.4 + falkordb module 60400", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "graph", "step": "path", "n": 200, "correct": 1.0, "timeouts": 0, "p50_ms": 0.275, "p95_ms": 0.344, "p99_ms": 0.48, "mean_ms": 0.284, "at": "2026-12-16 18:48:45", "host": "laptop arm64"}
+{"engine": "qdrant+falkordb", "version": "qdrant 1.20.4 + falkordb module 60400", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "graph", "step": "expand", "n": 200, "correct": 1.0, "timeouts": 0, "p50_ms": 0.286, "p95_ms": 0.337, "p99_ms": 0.438, "mean_ms": 0.331, "at": "2026-12-16 18:48:45", "host": "laptop arm64"}
+{"engine": "qdrant+falkordb", "version": "qdrant 1.20.4 + falkordb module 60400", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "graph", "step": "answered", "seconds": 0.073, "correct": true, "result": 15192, "at": "2026-12-16 18:48:45", "host": "laptop arm64"}
+{"engine": "qdrant+falkordb", "version": "qdrant 1.20.4 + falkordb module 60400", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "graph", "step": "independent", "seconds": 0.042, "correct": true, "result": 651, "at": "2026-12-16 18:48:46", "host": "laptop arm64"}
+{"engine": "qdrant+falkordb", "version": "qdrant 1.20.4 + falkordb module 60400", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "graph", "step": "pagerank", "seconds": 0.006, "top100_overlap": 1.0, "at": "2026-12-16 18:48:46", "host": "laptop arm64"}
+{"engine": "qdrant+falkordb", "version": "qdrant 1.20.4 + falkordb module 60400", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "graph", "step": "wcc", "seconds": 0.034, "correct": true, "result": 3682, "at": "2026-12-16 18:48:46", "host": "laptop arm64"}
+{"engine": "qdrant+falkordb", "version": "qdrant 1.20.4 + falkordb module 60400", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "graph", "step": "graph_storage", "bytes": 602778868, "at": "2026-12-16 18:48:46", "host": "laptop arm64"}
+{"engine": "qdrant+falkordb", "version": "qdrant 1.20.4 + falkordb module 60400", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "hybrid", "step": "hybrid", "n": 200, "recall": 0.9988, "timeouts": 0, "p50_ms": 2.933, "p95_ms": 3.648, "p99_ms": 4.621, "mean_ms": 3.023, "mode": "graph lookup (own + cited/citing papers) then Qdrant query with must_not", "at": "2026-12-16 18:48:46", "host": "laptop arm64"}
+{"engine": "qdrant+falkordb", "version": "qdrant 1.20.4 + falkordb module 60400", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "all", "step": "peak_memory", "peak_bytes": 1290797055, "limit_bytes": 25769803776, "peak_by_container": {"bench-qdrant": 1004640665, "bench-falkordb": 525022003}, "at": "2026-12-16 18:48:46", "host": "laptop arm64"}
+ Container bench-qdrant Stopping 
+ Container bench-falkordb Stopping 
+ Container bench-qdrant Stopped 
+ Container bench-qdrant Removing 
+ Container bench-qdrant Removed 
+ Container bench-falkordb Stopped 
+ Container bench-falkordb Removing 
+ Container bench-falkordb Removed 
+ Network docker_default Removing 
+ Volume docker_falkordb Removing 
+ Volume docker_qdrant Removing 
+ Volume docker_falkordb Removed 
+ Volume docker_qdrant Removed 
+ Network docker_default Removed 

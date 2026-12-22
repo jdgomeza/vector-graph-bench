@@ -1,0 +1,40 @@
+ Network docker_default Creating 
+ Volume docker_surrealdb Creating 
+ Volume docker_surrealdb Created 
+ Network docker_default Created 
+ Container bench-surrealdb Creating 
+ Container bench-surrealdb Created 
+ Container bench-surrealdb Starting 
+ Container bench-surrealdb Started 
+{"engine": "surrealdb", "version": "surrealdb surrealdb-4.1.0", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "vector_load", "seconds": 16.16, "n": 56334, "at": "2026-12-16 21:04:36", "host": "laptop arm64"}
+{"engine": "surrealdb", "version": "surrealdb surrealdb-4.1.0", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "vector_index", "seconds": 21.7, "m": 16, "ef_construction": 128, "at": "2026-12-16 21:04:58", "host": "laptop arm64"}
+{"engine": "surrealdb", "version": "surrealdb surrealdb-4.1.0", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn", "k": 10, "ef": 40, "recall": 0.9886, "p50_ms": 1.299, "p95_ms": 1.853, "p99_ms": 2.286, "mean_ms": 1.409, "qps_1": 709.8, "at": "2026-12-16 21:04:59", "host": "laptop arm64"}
+{"engine": "surrealdb", "version": "surrealdb surrealdb-4.1.0", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn", "k": 10, "ef": 100, "recall": 0.997, "p50_ms": 1.864, "p95_ms": 2.329, "p99_ms": 2.762, "mean_ms": 1.897, "qps_1": 527.1, "at": "2026-12-16 21:05:01", "host": "laptop arm64"}
+{"engine": "surrealdb", "version": "surrealdb surrealdb-4.1.0", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn", "k": 10, "ef": 200, "recall": 0.9988, "p50_ms": 2.671, "p95_ms": 3.381, "p99_ms": 4.017, "mean_ms": 2.706, "qps_1": 369.5, "at": "2026-12-16 21:05:04", "host": "laptop arm64"}
+{"engine": "surrealdb", "version": "surrealdb surrealdb-4.1.0", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn", "k": 100, "ef": 200, "recall": 0.9887, "p50_ms": 3.795, "p95_ms": 4.772, "p99_ms": 5.649, "mean_ms": 3.866, "at": "2026-12-16 21:05:08", "host": "laptop arm64"}
+{"engine": "surrealdb", "version": "surrealdb surrealdb-4.1.0", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn_concurrent", "k": 10, "ef": 100, "threads": 8, "qps": 2481.4, "at": "2026-12-16 21:05:09", "host": "laptop arm64"}
+{"engine": "surrealdb", "version": "surrealdb surrealdb-4.1.0", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn_filter", "filter": "finding", "k": 10, "ef": 100, "selectivity": 0.4187, "recall": 0.9983, "p50_ms": 6.816, "p95_ms": 9.442, "p99_ms": 11.689, "mean_ms": 7.06, "at": "2026-12-16 21:05:17", "host": "laptop arm64"}
+{"engine": "surrealdb", "version": "surrealdb surrealdb-4.1.0", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn_filter", "filter": "gap", "k": 10, "ef": 100, "selectivity": 0.0516, "recall": 1.0, "p50_ms": 4.583, "p95_ms": 5.717, "p99_ms": 7.259, "mean_ms": 4.726, "at": "2026-12-16 21:05:22", "host": "laptop arm64"}
+{"engine": "surrealdb", "version": "surrealdb surrealdb-4.1.0", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn_filter", "filter": "gap_2024", "k": 10, "ef": 100, "selectivity": 0.0149, "recall": 0.9999, "p50_ms": 39.271, "p95_ms": 51.227, "p99_ms": 56.581, "mean_ms": 38.164, "at": "2026-12-16 21:06:02", "host": "laptop arm64"}
+{"engine": "surrealdb", "version": "surrealdb surrealdb-4.1.0", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "range", "t": 0.8, "cap": 2048, "precision": 1.0, "recall": 1.0, "p50_ms": 31.264, "p95_ms": 37.245, "p99_ms": 42.401, "mean_ms": 31.652, "mode": "knn(cap) + distance cut", "at": "2026-12-16 21:06:35", "host": "laptop arm64"}
+{"engine": "surrealdb", "version": "surrealdb surrealdb-4.1.0", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "vector_storage", "bytes": 996417001, "at": "2026-12-16 21:06:35", "host": "laptop arm64"}
+{"engine": "surrealdb", "version": "surrealdb surrealdb-4.1.0", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "graph", "step": "graph_load", "seconds": 28.86, "nodes": 304756, "edges": 854422, "claims_preloaded_with_vectors": true, "at": "2026-12-16 21:07:04", "host": "laptop arm64"}
+{"engine": "surrealdb", "version": "surrealdb surrealdb-4.1.0", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "graph", "step": "graph_index", "seconds": 0.53, "at": "2026-12-16 21:07:05", "host": "laptop arm64"}
+{"engine": "surrealdb", "version": "surrealdb surrealdb-4.1.0", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "graph", "step": "khop2", "n": 200, "correct": 1.0, "timeouts": 0, "p50_ms": 0.861, "p95_ms": 1.514, "p99_ms": 2.625, "mean_ms": 0.941, "at": "2026-12-16 21:07:05", "host": "laptop arm64"}
+{"engine": "surrealdb", "version": "surrealdb surrealdb-4.1.0", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "graph", "step": "path", "n": 200, "correct": 1.0, "timeouts": 0, "p50_ms": 83.996, "p95_ms": 222.801, "p99_ms": 234.846, "mean_ms": 98.581, "at": "2026-12-16 21:07:25", "host": "laptop arm64"}
+{"engine": "surrealdb", "version": "surrealdb surrealdb-4.1.0", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "graph", "step": "expand", "n": 200, "correct": 1.0, "timeouts": 0, "p50_ms": 1.171, "p95_ms": 1.781, "p99_ms": 2.482, "mean_ms": 1.243, "at": "2026-12-16 21:07:25", "host": "laptop arm64"}
+{"engine": "surrealdb", "version": "surrealdb surrealdb-4.1.0", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "graph", "step": "answered", "seconds": 15.918, "correct": true, "result": 15192, "at": "2026-12-16 21:07:41", "host": "laptop arm64"}
+{"engine": "surrealdb", "version": "surrealdb surrealdb-4.1.0", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "graph", "step": "independent", "seconds": 0.369, "correct": true, "result": 651, "at": "2026-12-16 21:07:41", "host": "laptop arm64"}
+{"engine": "surrealdb", "version": "surrealdb surrealdb-4.1.0", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "graph", "step": "pagerank", "unsupported": "SurrealDB has no built-in PageRank", "at": "2026-12-16 21:07:41", "host": "laptop arm64"}
+{"engine": "surrealdb", "version": "surrealdb surrealdb-4.1.0", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "graph", "step": "wcc", "unsupported": "SurrealDB has no built-in WCC", "at": "2026-12-16 21:07:41", "host": "laptop arm64"}
+{"engine": "surrealdb", "version": "surrealdb surrealdb-4.1.0", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "graph", "step": "graph_storage", "bytes": 1296356328, "at": "2026-12-16 21:07:41", "host": "laptop arm64"}
+{"engine": "surrealdb", "version": "surrealdb surrealdb-4.1.0", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "hybrid", "step": "hybrid", "n": 200, "recall": 0.9988, "timeouts": 0, "p50_ms": 7.833, "p95_ms": 9.916, "p99_ms": 10.887, "mean_ms": 8.097, "at": "2026-12-16 21:07:43", "host": "laptop arm64"}
+{"engine": "surrealdb", "version": "surrealdb surrealdb-4.1.0", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "all", "step": "peak_memory", "peak_bytes": 2760590229, "limit_bytes": 12884901888, "at": "2026-12-16 21:07:43", "host": "laptop arm64"}
+ Container bench-surrealdb Stopping 
+ Container bench-surrealdb Stopped 
+ Container bench-surrealdb Removing 
+ Container bench-surrealdb Removed 
+ Volume docker_surrealdb Removing 
+ Network docker_default Removing 
+ Volume docker_surrealdb Removed 
+ Network docker_default Removed 

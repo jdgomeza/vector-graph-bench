@@ -1,0 +1,38 @@
+ Network docker_default Creating 
+ Volume docker_pg Creating 
+ Volume docker_pg Created 
+ Network docker_default Created 
+ Container bench-postgres Creating 
+ Container bench-postgres Created 
+ Container bench-postgres Starting 
+ Container bench-postgres Started 
+{"engine": "postgres", "version": "pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "Lmini", "mem_limit": "8g", "cpus": "8", "workload": "vector", "step": "vector_load", "seconds": 1.35, "n": 50000, "at": "2026-12-17 14:10:07", "host": "laptop arm64"}
+{"engine": "postgres", "version": "pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "Lmini", "mem_limit": "8g", "cpus": "8", "workload": "vector", "step": "vector_index", "seconds": 39.82, "m": 16, "ef_construction": 128, "at": "2026-12-17 14:10:47", "host": "laptop arm64"}
+{"engine": "postgres", "version": "pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "Lmini", "mem_limit": "8g", "cpus": "8", "workload": "vector", "step": "knn", "k": 10, "ef": 40, "recall": 0.9988, "p50_ms": 0.91, "p95_ms": 1.237, "p99_ms": 1.592, "mean_ms": 0.937, "qps_1": 1067.1, "at": "2026-12-17 14:10:48", "host": "laptop arm64"}
+{"engine": "postgres", "version": "pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "Lmini", "mem_limit": "8g", "cpus": "8", "workload": "vector", "step": "knn", "k": 10, "ef": 100, "recall": 0.9995, "p50_ms": 1.408, "p95_ms": 1.975, "p99_ms": 2.382, "mean_ms": 1.464, "qps_1": 683.2, "at": "2026-12-17 14:10:50", "host": "laptop arm64"}
+{"engine": "postgres", "version": "pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "Lmini", "mem_limit": "8g", "cpus": "8", "workload": "vector", "step": "knn", "k": 10, "ef": 200, "recall": 0.9999, "p50_ms": 2.163, "p95_ms": 3.144, "p99_ms": 3.932, "mean_ms": 2.279, "qps_1": 438.8, "at": "2026-12-17 14:10:52", "host": "laptop arm64"}
+{"engine": "postgres", "version": "pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "Lmini", "mem_limit": "8g", "cpus": "8", "workload": "vector", "step": "knn", "k": 100, "ef": 200, "recall": 0.9967, "p50_ms": 2.542, "p95_ms": 3.557, "p99_ms": 4.235, "mean_ms": 2.623, "at": "2026-12-17 14:10:55", "host": "laptop arm64"}
+{"engine": "postgres", "version": "pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "Lmini", "mem_limit": "8g", "cpus": "8", "workload": "vector", "step": "knn_concurrent", "k": 10, "ef": 100, "threads": 8, "qps": 4209.1, "at": "2026-12-17 14:10:56", "host": "laptop arm64"}
+{"engine": "postgres", "version": "pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "Lmini", "mem_limit": "8g", "cpus": "8", "workload": "vector", "step": "knn_filter", "filter": "recent", "k": 10, "ef": 100, "selectivity": 0.0005, "recall": 1.0, "p50_ms": 0.477, "p95_ms": 0.545, "p99_ms": 0.657, "mean_ms": 0.489, "at": "2026-12-17 14:10:56", "host": "laptop arm64"}
+{"engine": "postgres", "version": "pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "Lmini", "mem_limit": "8g", "cpus": "8", "workload": "vector", "step": "knn_filter", "filter": "topic", "k": 10, "ef": 100, "selectivity": 0.0522, "recall": 1.0, "p50_ms": 5.112, "p95_ms": 5.377, "p99_ms": 6.252, "mean_ms": 5.164, "at": "2026-12-17 14:11:02", "host": "laptop arm64"}
+{"engine": "postgres", "version": "pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "Lmini", "mem_limit": "8g", "cpus": "8", "workload": "vector", "step": "knn_filter", "filter": "topic_recent", "k": 10, "ef": 100, "selectivity": 0.0, "recall": 0.0, "p50_ms": 0.171, "p95_ms": 0.215, "p99_ms": 0.245, "mean_ms": 0.177, "at": "2026-12-17 14:11:02", "host": "laptop arm64"}
+{"engine": "postgres", "version": "pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "Lmini", "mem_limit": "8g", "cpus": "8", "workload": "vector", "step": "range", "t": 0.8, "cap": 2048, "precision": 1.0, "recall": 1.0, "p50_ms": 153.17, "p95_ms": 163.005, "p99_ms": 168.13, "mean_ms": 154.8, "mode": "knn(cap) + distance cut in MATERIALIZED CTE", "at": "2026-12-17 14:13:44", "host": "laptop arm64"}
+{"engine": "postgres", "version": "pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "Lmini", "mem_limit": "8g", "cpus": "8", "workload": "vector", "step": "vector_storage", "bytes": 701241023, "at": "2026-12-17 14:13:44", "host": "laptop arm64"}
+{"engine": "postgres", "version": "pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "Lmini", "mem_limit": "8g", "cpus": "8", "workload": "graph", "step": "graph_load", "seconds": 0.95, "nodes": 251838, "edges": 265090, "at": "2026-12-17 14:13:45", "host": "laptop arm64"}
+{"engine": "postgres", "version": "pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "Lmini", "mem_limit": "8g", "cpus": "8", "workload": "graph", "step": "graph_index", "seconds": 0.75, "at": "2026-12-17 14:13:46", "host": "laptop arm64"}
+{"engine": "postgres", "version": "pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "Lmini", "mem_limit": "8g", "cpus": "8", "workload": "graph", "step": "graph_warm", "seconds": 0.17, "at": "2026-12-17 14:13:46", "host": "laptop arm64"}
+{"engine": "postgres", "version": "pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "Lmini", "mem_limit": "8g", "cpus": "8", "workload": "graph", "step": "khop2", "n": 200, "correct": 1.0, "timeouts": 0, "p50_ms": 0.768, "p95_ms": 1.561, "p99_ms": 2.799, "mean_ms": 0.88, "at": "2026-12-17 14:13:46", "host": "laptop arm64"}
+{"engine": "postgres", "version": "pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "Lmini", "mem_limit": "8g", "cpus": "8", "workload": "graph", "step": "path", "n": 200, "correct": 1.0, "timeouts": 0, "p50_ms": 19.06, "p95_ms": 54.732, "p99_ms": 81.248, "mean_ms": 22.783, "at": "2026-12-17 14:13:51", "host": "laptop arm64"}
+{"engine": "postgres", "version": "pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "Lmini", "mem_limit": "8g", "cpus": "8", "workload": "graph", "step": "pagerank", "unsupported": "AGE has no built-in PageRank", "at": "2026-12-17 14:13:51", "host": "laptop arm64"}
+{"engine": "postgres", "version": "pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "Lmini", "mem_limit": "8g", "cpus": "8", "workload": "graph", "step": "wcc", "unsupported": "AGE has no built-in WCC", "at": "2026-12-17 14:13:51", "host": "laptop arm64"}
+{"engine": "postgres", "version": "pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "Lmini", "mem_limit": "8g", "cpus": "8", "workload": "graph", "step": "graph_storage", "bytes": 837706255, "at": "2026-12-17 14:13:51", "host": "laptop arm64"}
+{"engine": "postgres", "version": "pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "Lmini", "mem_limit": "8g", "cpus": "8", "workload": "hybrid", "step": "hybrid", "n": 200, "recall": 1.0, "timeouts": 0, "p50_ms": 4.258, "p95_ms": 6.632, "p99_ms": 7.391, "mean_ms": 4.339, "at": "2026-12-17 14:13:52", "host": "laptop arm64"}
+{"engine": "postgres", "version": "pg18.7 (Debian 18.7-1.pgdg13+5) vector1.0.0 age1.8.0", "tier": "Lmini", "mem_limit": "8g", "cpus": "8", "workload": "all", "step": "peak_memory", "peak_bytes": 1706175758, "limit_bytes": 8589934592, "at": "2026-12-17 14:13:52", "host": "laptop arm64"}
+ Container bench-postgres Stopping 
+ Container bench-postgres Stopped 
+ Container bench-postgres Removing 
+ Container bench-postgres Removed 
+ Volume docker_pg Removing 
+ Network docker_default Removing 
+ Volume docker_pg Removed 
+ Network docker_default Removed 

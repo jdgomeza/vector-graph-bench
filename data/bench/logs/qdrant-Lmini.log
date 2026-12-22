@@ -1,0 +1,42 @@
+ Network docker_default Creating 
+ Volume docker_qdrant Creating 
+ Volume docker_qdrant Created 
+ Network docker_default Created 
+ Container bench-qdrant Creating 
+ Container bench-qdrant Created 
+ Container bench-qdrant Starting 
+ Container bench-qdrant Started 
+I1216 20:57:38.249228 217061560 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(7, generation: 1)
+I1216 20:57:38.262703 217061599 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(7, generation: 1)
+I1216 20:57:38.289233 217061636 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(7, generation: 1)
+I1216 20:57:38.292041 217061676 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(7, generation: 1)
+I1216 20:57:38.295022 217061713 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(7, generation: 1)
+{"engine": "qdrant", "version": "qdrant 1.20.4", "tier": "Lmini", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "vector_load", "seconds": 1.68, "n": 50000, "at": "2026-12-16 20:57:39", "host": "laptop arm64"}
+{"engine": "qdrant", "version": "qdrant 1.20.4", "tier": "Lmini", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "vector_index", "seconds": 8.06, "m": 16, "ef_construction": 128, "at": "2026-12-16 20:57:47", "host": "laptop arm64"}
+I1216 20:57:48.239572 217061397 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+{"engine": "qdrant", "version": "qdrant 1.20.4", "tier": "Lmini", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn", "k": 10, "ef": 40, "recall": 0.9982, "p50_ms": 1.234, "p95_ms": 1.604, "p99_ms": 1.899, "mean_ms": 1.263, "qps_1": 791.6, "at": "2026-12-16 20:57:49", "host": "laptop arm64"}
+{"engine": "qdrant", "version": "qdrant 1.20.4", "tier": "Lmini", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn", "k": 10, "ef": 100, "recall": 0.9993, "p50_ms": 1.819, "p95_ms": 2.297, "p99_ms": 2.653, "mean_ms": 1.848, "qps_1": 541.0, "at": "2026-12-16 20:57:51", "host": "laptop arm64"}
+{"engine": "qdrant", "version": "qdrant 1.20.4", "tier": "Lmini", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn", "k": 10, "ef": 200, "recall": 0.9995, "p50_ms": 2.631, "p95_ms": 3.413, "p99_ms": 3.854, "mean_ms": 2.693, "qps_1": 371.4, "at": "2026-12-16 20:57:54", "host": "laptop arm64"}
+I1216 20:57:54.357886 217061397 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1216 20:57:56.393155 217061397 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+{"engine": "qdrant", "version": "qdrant 1.20.4", "tier": "Lmini", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn", "k": 100, "ef": 200, "recall": 0.9998, "p50_ms": 3.526, "p95_ms": 4.71, "p99_ms": 5.43, "mean_ms": 3.527, "at": "2026-12-16 20:57:57", "host": "laptop arm64"}
+I1216 20:57:58.424872 217061397 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+{"engine": "qdrant", "version": "qdrant 1.20.4", "tier": "Lmini", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn_concurrent", "k": 10, "ef": 100, "threads": 8, "qps": 2471.9, "at": "2026-12-16 20:57:58", "host": "laptop arm64"}
+{"engine": "qdrant", "version": "qdrant 1.20.4", "tier": "Lmini", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn_filter", "filter": "recent", "k": 10, "ef": 100, "selectivity": 0.0005, "recall": 1.0, "p50_ms": 0.571, "p95_ms": 0.677, "p99_ms": 0.761, "mean_ms": 0.579, "at": "2026-12-16 20:57:59", "host": "laptop arm64"}
+{"engine": "qdrant", "version": "qdrant 1.20.4", "tier": "Lmini", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn_filter", "filter": "topic", "k": 10, "ef": 100, "selectivity": 0.0522, "recall": 1.0, "p50_ms": 0.961, "p95_ms": 1.228, "p99_ms": 1.367, "mean_ms": 1.0, "at": "2026-12-16 20:58:00", "host": "laptop arm64"}
+{"engine": "qdrant", "version": "qdrant 1.20.4", "tier": "Lmini", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn_filter", "filter": "topic_recent", "k": 10, "ef": 100, "selectivity": 0.0, "recall": 0.0, "p50_ms": 0.534, "p95_ms": 0.731, "p99_ms": 0.88, "mean_ms": 0.555, "at": "2026-12-16 20:58:01", "host": "laptop arm64"}
+I1216 20:58:04.545350 217061397 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1216 20:58:06.610304 217061397 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+{"engine": "qdrant", "version": "qdrant 1.20.4", "tier": "Lmini", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "range", "t": 0.8, "cap": 2048, "precision": 1.0, "recall": 1.0, "p50_ms": 7.038, "p95_ms": 9.207, "p99_ms": 10.366, "mean_ms": 7.114, "mode": "query_points(score_threshold=t, limit=cap)", "at": "2026-12-16 20:58:08", "host": "laptop arm64"}
+{"engine": "qdrant", "version": "qdrant 1.20.4", "tier": "Lmini", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "vector_storage", "bytes": 503007667, "at": "2026-12-16 20:58:08", "host": "laptop arm64"}
+{"engine": "qdrant", "version": "qdrant 1.20.4", "tier": "Lmini", "mem_limit": "12g", "cpus": "8", "workload": "graph", "step": "graph_load", "unsupported": "Qdrant has no graph model", "at": "2026-12-16 20:58:08", "host": "laptop arm64"}
+{"engine": "qdrant", "version": "qdrant 1.20.4", "tier": "Lmini", "mem_limit": "12g", "cpus": "8", "workload": "hybrid", "step": "hybrid", "n": 200, "recall": 1.0, "timeouts": 0, "p50_ms": 1.872, "p95_ms": 2.386, "p99_ms": 2.635, "mean_ms": 1.918, "at": "2026-12-16 20:58:09", "host": "laptop arm64"}
+{"engine": "qdrant", "version": "qdrant 1.20.4", "tier": "Lmini", "mem_limit": "12g", "cpus": "8", "workload": "all", "step": "peak_memory", "peak_bytes": 945920409, "limit_bytes": 12884901888, "at": "2026-12-16 20:58:09", "host": "laptop arm64"}
+ Container bench-qdrant Stopping 
+ Container bench-qdrant Stopped 
+ Container bench-qdrant Removing 
+ Container bench-qdrant Removed 
+ Volume docker_qdrant Removing 
+ Network docker_default Removing 
+ Volume docker_qdrant Removed 
+ Network docker_default Removed 

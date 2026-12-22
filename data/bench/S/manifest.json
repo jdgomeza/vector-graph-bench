@@ -1,0 +1,68 @@
+{
+  "tier": "S",
+  "created": "2026-12-16 16:17",
+  "dim": 1024,
+  "metric": "cosine (unit vectors)",
+  "model": "Qwen3-Embedding-0.6B",
+  "vectors": 56334,
+  "queries": 1000,
+  "seed": 42,
+  "filters": {
+    "finding": {
+      "kind": "finding",
+      "year_min": null,
+      "selectivity": 0.4187
+    },
+    "gap": {
+      "kind": "gap",
+      "year_min": null,
+      "selectivity": 0.0516
+    },
+    "gap_2024": {
+      "kind": "gap",
+      "year_min": 2024,
+      "selectivity": 0.0149
+    }
+  },
+  "range_mean_hits": {
+    "0.65": 72.1,
+    "0.7": 14.486,
+    "0.8": 1.745
+  },
+  "similar_to": {
+    "k": 10,
+    "min_sim": 0.65,
+    "same_paper": "excluded",
+    "directed": false
+  },
+  "graph": {
+    "nodes": {
+      "claim": 56334,
+      "paper": 11874,
+      "work": 236548
+    },
+    "edges": {
+      "similar_to": {
+        "from": "claim",
+        "to": "claim",
+        "n": 354706
+      },
+      "has_claim": {
+        "from": "paper",
+        "to": "claim",
+        "n": 56334
+      },
+      "cites": {
+        "from": "paper",
+        "to": "paper",
+        "n": 15184
+      },
+      "refs": {
+        "from": "paper",
+        "to": "work",
+        "n": 428198
+      }
+    }
+  },
+  "seconds": 6
+}

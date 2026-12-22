@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+.env
+
+# EC2 instance ids written by the launch scripts
+**/.last-instance
+
+# Tier data and generated caches stay local; results, logs, manifests and graph ground truth are tracked.
+/data/**
+!/data/**/
+!/data/bench/*.jsonl
+!/data/bench/logs/*.log
+!/data/bench/*/manifest.json
+!/data/bench/*/gt_graph.json
+
+# Smoke-test tier (mise run smoke): generated, never published
+/data/bench/SMOKE/

@@ -1,0 +1,51 @@
+{
+  "tier": "L",
+  "vector_label": "paper",
+  "wcc_on": [
+    "paper",
+    "cites"
+  ],
+  "created": "2026-12-16 19:37",
+  "dim": 1024,
+  "metric": "cosine (unit vectors)",
+  "model": "Qwen3-Embedding-0.6B",
+  "vectors": 6814752,
+  "queries": 1000,
+  "seed": 42,
+  "node": "paper (OpenAlex work)",
+  "filters": {
+    "recent": {
+      "kind": null,
+      "year_min": 2025,
+      "selectivity": 0.1444
+    },
+    "topic": {
+      "kind": "T10068",
+      "year_min": null,
+      "selectivity": 0.0098
+    },
+    "topic_recent": {
+      "kind": "T10068",
+      "year_min": 2025,
+      "selectivity": 0.0018
+    }
+  },
+  "range_mean_hits": {
+    "0.65": 398.617,
+    "0.7": 106.267,
+    "0.8": 4.649
+  },
+  "graph": {
+    "nodes": {
+      "paper": 25941724
+    },
+    "edges": {
+      "cites": {
+        "from": "paper",
+        "to": "paper",
+        "n": 175988034
+      }
+    }
+  },
+  "seconds": 1884
+}

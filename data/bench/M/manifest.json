@@ -1,0 +1,84 @@
+{
+  "tier": "M",
+  "created": "2026-12-16 16:27",
+  "dim": 1024,
+  "metric": "cosine (unit vectors)",
+  "model": "Qwen3-Embedding-0.6B",
+  "vectors": 678938,
+  "queries": 1000,
+  "seed": 42,
+  "filters": {
+    "finding": {
+      "kind": "finding",
+      "year_min": null,
+      "selectivity": 0.4909
+    },
+    "gap": {
+      "kind": "gap",
+      "year_min": null,
+      "selectivity": 0.0403
+    },
+    "gap_2024": {
+      "kind": "gap",
+      "year_min": 2024,
+      "selectivity": 0.0137
+    }
+  },
+  "range_mean_hits": {
+    "0.65": 1549.168,
+    "0.7": 369.747,
+    "0.8": 13.533
+  },
+  "similar_to": {
+    "k": 10,
+    "min_sim": 0.65,
+    "same_paper": "excluded",
+    "directed": false
+  },
+  "graph": {
+    "nodes": {
+      "claim": 678938,
+      "paper": 139310,
+      "work": 1475494,
+      "entity": 319422
+    },
+    "edges": {
+      "similar_to": {
+        "from": "claim",
+        "to": "claim",
+        "n": 5360080
+      },
+      "has_claim": {
+        "from": "paper",
+        "to": "claim",
+        "n": 678938
+      },
+      "cites": {
+        "from": "paper",
+        "to": "paper",
+        "n": 1080902
+      },
+      "refs": {
+        "from": "paper",
+        "to": "work",
+        "n": 4315345
+      },
+      "responds_to": {
+        "from": "claim",
+        "to": "claim",
+        "n": 85430
+      },
+      "produced_by": {
+        "from": "claim",
+        "to": "claim",
+        "n": 131589
+      },
+      "mentions": {
+        "from": "paper",
+        "to": "entity",
+        "n": 869148
+      }
+    }
+  },
+  "seconds": 606
+}

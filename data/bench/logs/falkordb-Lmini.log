@@ -1,0 +1,35 @@
+ Network docker_default Creating 
+ Volume docker_falkordb Creating 
+ Volume docker_falkordb Created 
+ Network docker_default Created 
+ Container bench-falkordb Creating 
+ Container bench-falkordb Created 
+ Container bench-falkordb Starting 
+ Container bench-falkordb Started 
+{"engine": "falkordb", "version": "falkordb module 60400", "tier": "Lmini", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "vector_load", "seconds": 39.2, "n": 50000, "at": "2026-12-16 20:39:32", "host": "laptop arm64"}
+{"engine": "falkordb", "version": "falkordb module 60400", "tier": "Lmini", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "vector_index", "seconds": 19.21, "m": 16, "ef_construction": 128, "ef_runtime_fixed": 100, "at": "2026-12-16 20:39:51", "host": "laptop arm64"}
+{"engine": "falkordb", "version": "falkordb module 60400", "tier": "Lmini", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn", "k": 10, "ef": 100, "recall": 0.999, "p50_ms": 1.53, "p95_ms": 2.12, "p99_ms": 2.864, "mean_ms": 1.596, "qps_1": 626.4, "at": "2026-12-16 20:39:53", "host": "laptop arm64"}
+{"engine": "falkordb", "version": "falkordb module 60400", "tier": "Lmini", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn", "k": 100, "ef": 100, "recall": 0.9797, "p50_ms": 1.808, "p95_ms": 3.245, "p99_ms": 4.081, "mean_ms": 1.997, "at": "2026-12-16 20:39:55", "host": "laptop arm64"}
+{"engine": "falkordb", "version": "falkordb module 60400", "tier": "Lmini", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn_concurrent", "k": 10, "ef": 100, "threads": 8, "qps": 1745.2, "at": "2026-12-16 20:39:57", "host": "laptop arm64"}
+{"engine": "falkordb", "version": "falkordb module 60400", "tier": "Lmini", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn_filter", "filter": "recent", "k": 10, "ef": 100, "selectivity": 0.0005, "recall": 0.2051, "p50_ms": 13.405, "p95_ms": 16.807, "p99_ms": 18.606, "mean_ms": 13.495, "at": "2026-12-16 20:40:11", "host": "laptop arm64"}
+{"engine": "falkordb", "version": "falkordb module 60400", "tier": "Lmini", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn_filter", "filter": "topic", "k": 10, "ef": 100, "selectivity": 0.0522, "recall": 0.2823, "p50_ms": 3.733, "p95_ms": 4.922, "p99_ms": 5.509, "mean_ms": 3.792, "at": "2026-12-16 20:40:15", "host": "laptop arm64"}
+{"engine": "falkordb", "version": "falkordb module 60400", "tier": "Lmini", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn_filter", "filter": "topic_recent", "k": 10, "ef": 100, "selectivity": 0.0, "recall": 0.0, "p50_ms": 13.832, "p95_ms": 17.391, "p99_ms": 19.414, "mean_ms": 13.86, "at": "2026-12-16 20:40:29", "host": "laptop arm64"}
+{"engine": "falkordb", "version": "falkordb module 60400", "tier": "Lmini", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "range", "t": 0.8, "cap": 2048, "precision": 1.0, "recall": 1.0, "p50_ms": 8.059, "p95_ms": 10.643, "p99_ms": 11.758, "mean_ms": 8.157, "mode": "knn(cap) + distance cut", "at": "2026-12-16 20:40:38", "host": "laptop arm64"}
+{"engine": "falkordb", "version": "falkordb module 60400", "tier": "Lmini", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "vector_storage", "bytes": 555922992, "at": "2026-12-16 20:40:38", "host": "laptop arm64"}
+{"engine": "falkordb", "version": "falkordb module 60400", "tier": "Lmini", "mem_limit": "12g", "cpus": "8", "workload": "graph", "step": "graph_load", "seconds": 2.23, "nodes": 251838, "edges": 265090, "claims_preloaded_with_vectors": true, "at": "2026-12-16 20:40:40", "host": "laptop arm64"}
+{"engine": "falkordb", "version": "falkordb module 60400", "tier": "Lmini", "mem_limit": "12g", "cpus": "8", "workload": "graph", "step": "graph_index", "seconds": 0.0, "at": "2026-12-16 20:40:40", "host": "laptop arm64"}
+{"engine": "falkordb", "version": "falkordb module 60400", "tier": "Lmini", "mem_limit": "12g", "cpus": "8", "workload": "graph", "step": "khop2", "n": 200, "correct": 1.0, "timeouts": 0, "p50_ms": 0.296, "p95_ms": 0.359, "p99_ms": 0.449, "mean_ms": 0.312, "at": "2026-12-16 20:40:40", "host": "laptop arm64"}
+{"engine": "falkordb", "version": "falkordb module 60400", "tier": "Lmini", "mem_limit": "12g", "cpus": "8", "workload": "graph", "step": "path", "n": 200, "correct": 1.0, "timeouts": 0, "p50_ms": 0.444, "p95_ms": 0.964, "p99_ms": 1.361, "mean_ms": 0.517, "at": "2026-12-16 20:40:40", "host": "laptop arm64"}
+{"engine": "falkordb", "version": "falkordb module 60400", "tier": "Lmini", "mem_limit": "12g", "cpus": "8", "workload": "graph", "step": "pagerank", "seconds": 0.026, "top100_overlap": 1.0, "at": "2026-12-16 20:40:40", "host": "laptop arm64"}
+{"engine": "falkordb", "version": "falkordb module 60400", "tier": "Lmini", "mem_limit": "12g", "cpus": "8", "workload": "graph", "step": "wcc", "seconds": 0.067, "correct": true, "result": 44514, "at": "2026-12-16 20:40:41", "host": "laptop arm64"}
+{"engine": "falkordb", "version": "falkordb module 60400", "tier": "Lmini", "mem_limit": "12g", "cpus": "8", "workload": "graph", "step": "graph_storage", "bytes": 578564576, "at": "2026-12-16 20:40:41", "host": "laptop arm64"}
+{"engine": "falkordb", "version": "falkordb module 60400", "tier": "Lmini", "mem_limit": "12g", "cpus": "8", "workload": "hybrid", "step": "hybrid", "n": 200, "recall": 1.0, "timeouts": 0, "p50_ms": 1.365, "p95_ms": 1.728, "p99_ms": 1.99, "mean_ms": 1.415, "at": "2026-12-16 20:40:41", "host": "laptop arm64"}
+{"engine": "falkordb", "version": "falkordb module 60400", "tier": "Lmini", "mem_limit": "12g", "cpus": "8", "workload": "all", "step": "peak_memory", "peak_bytes": 959132467, "limit_bytes": 12884901888, "at": "2026-12-16 20:40:41", "host": "laptop arm64"}
+ Container bench-falkordb Stopping 
+ Container bench-falkordb Stopped 
+ Container bench-falkordb Removing 
+ Container bench-falkordb Removed 
+ Volume docker_falkordb Removing 
+ Network docker_default Removing 
+ Volume docker_falkordb Removed 
+ Network docker_default Removed 

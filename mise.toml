@@ -1,0 +1,82 @@
+# Development environment: `mise trust && mise install && mise run setup`, then `mise tasks` for the rest.
+# Docker is needed for the engines and is not managed here; the AWS CLI only for bench/aws/.
+
+[tools]
+python = "3.13"   # the published runs used 3.13.x
+uv = "0.13.6"     # the version that wrote uv.lock; the EC2 scripts install the same one
+
+[env]
+_.file = ".env"   # optional and gitignored: BUCKET, ROLE and the other settings in .env.example
+UV_PYTHON = { value = "{{ tools.python.path }}", tools = true }   # uv uses mise's Python, not one it downloads
+
+[settings]
+python.uv_venv_auto = "source"   # activate the .venv that `mise run setup` creates
+
+# ------------------------------------------------------------------ setup
+[tasks.setup]
+description = "Create .venv with every dependency group (bench engines + ground-truth tooling)"
+run = "uv sync --group bench --group gt"
+
+[tasks.check]
+description = "Byte-compile the harness (syntax check, no engines needed)"
+run = "python -m compileall -q bench"
+
+# ------------------------------------------------------------------ data
+[tasks.synth]
+description = "Write synthetic source parquet files: synth <dir> [--claims N] [--papers N]"
+run = "uv run python bench/synth.py"
+
+[tasks.export]
+description = "Build tier files from source parquet: export <tier> --from <dir>"
+run = "uv run --group bench --group gt python bench/export.py"
+
+[tasks."export:l"]
+description = "Build the L tier from OpenAlex vectors and references (OA_VECTORS, OA_REFS, OA_WORKS; BENCH_TIER=Lmini BENCH_FILES=10 for a small one)"
+run = "uv run --group bench --group gt python bench/export_l.py"
+
+[tasks.workloads]
+description = "Graph and hybrid reference answers for tiers: workloads <tier>..."
+run = "uv run --group bench python bench/workloads.py"
+
+# ------------------------------------------------------------------ benchmark
+[tasks.bench]
+description = "Run one engine on one tier: bench <engine> <tier> [--mem 12g] [--only vector,graph,hybrid] [--keep]"
+run = "uv run --group bench python bench/run.py"
+
+[tasks.queue]
+description = "Run engines one after another: queue <tier> <mem> <engine>..."
+run = "bench/queue.sh"
+
+[tasks.report]
+description = "Result tables from data/bench/results.jsonl: report [tier]..."
+run = "uv run --group bench python bench/report.py"
+
+[tasks.smoke]
+description = "End to end on 6,000 synthetic claims with Qdrant and Postgres (Docker, ~5 min); results stay out of results.jsonl"
+env = { BENCH_RESULTS = "data/bench/SMOKE/results.jsonl" }
+run = [
+    "uv run python bench/synth.py data/source/synthetic",
+    "uv run --group bench --group gt python bench/export.py SMOKE --from data/source/synthetic",
+    "uv run --group bench python bench/workloads.py SMOKE",
+    "rm -f data/bench/SMOKE/results.jsonl",
+    "uv run --group bench python bench/run.py qdrant SMOKE --mem 4g",
+    "uv run --group bench python bench/run.py postgres SMOKE --mem 4g",
+    "uv run --group bench python bench/report.py SMOKE",
+]
+
+# ------------------------------------------------------------------ EC2 (costs money: read README first)
+[tasks."aws:upload"]
+description = "Copy the code and $TIER's data to S3 (needs BUCKET, ROLE, TIER)"
+run = "bench/aws/upload.sh"
+
+[tasks."aws:launch"]
+description = "Start one self-terminating instance per engine in $ENGINES"
+run = "bench/aws/launch.sh"
+
+[tasks."aws:watch"]
+description = "Instance states and the last lines of each run's log"
+run = "bench/aws/watch.sh"
+
+[tasks."aws:pull"]
+description = "Merge the EC2 results into data/bench/results.jsonl"
+run = "bench/aws/pull.sh"

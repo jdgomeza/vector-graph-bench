@@ -1,0 +1,58 @@
+ Network docker_default Creating 
+ Volume docker_qdrant Creating 
+ Volume docker_qdrant Created 
+ Network docker_default Created 
+ Container bench-qdrant Creating 
+ Container bench-qdrant Created 
+ Container bench-qdrant Starting 
+ Container bench-qdrant Started 
+I1216 21:07:44.930788 217095901 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(10, generation: 1)
+I1216 21:07:44.943077 217095936 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(10, generation: 1)
+I1216 21:07:44.945970 217095978 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(10, generation: 1)
+I1216 21:07:44.948876 217096015 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(10, generation: 1)
+I1216 21:07:44.952188 217096053 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(10, generation: 1)
+{"engine": "qdrant", "version": "qdrant 1.20.4", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "vector_load", "seconds": 1.78, "n": 56334, "at": "2026-12-16 21:07:46", "host": "laptop arm64"}
+I1216 21:07:46.790618 217096228 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(10, generation: 1)
+I1216 21:07:52.900268 217096706 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(10, generation: 1)
+I1216 21:07:54.935748 217096816 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(10, generation: 1)
+{"engine": "qdrant", "version": "qdrant 1.20.4", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "vector_index", "seconds": 11.08, "m": 16, "ef_construction": 128, "at": "2026-12-16 21:07:57", "host": "laptop arm64"}
+I1216 21:07:59.004545 217095746 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+{"engine": "qdrant", "version": "qdrant 1.20.4", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn", "k": 10, "ef": 40, "recall": 0.9943, "p50_ms": 1.351, "p95_ms": 1.649, "p99_ms": 1.805, "mean_ms": 1.379, "qps_1": 725.0, "at": "2026-12-16 21:07:59", "host": "laptop arm64"}
+I1216 21:08:01.042368 217095746 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1216 21:08:01.045244 217097219 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(10, generation: 1)
+{"engine": "qdrant", "version": "qdrant 1.20.4", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn", "k": 10, "ef": 100, "recall": 0.9995, "p50_ms": 2.29, "p95_ms": 2.832, "p99_ms": 3.475, "mean_ms": 2.36, "qps_1": 423.7, "at": "2026-12-16 21:08:01", "host": "laptop arm64"}
+I1216 21:08:03.073814 217095746 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1216 21:08:03.076906 217097325 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(10, generation: 1)
+I1216 21:08:05.107644 217095746 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+{"engine": "qdrant", "version": "qdrant 1.20.4", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn", "k": 10, "ef": 200, "recall": 0.9999, "p50_ms": 3.58, "p95_ms": 4.242, "p99_ms": 4.881, "mean_ms": 3.602, "qps_1": 277.6, "at": "2026-12-16 21:08:05", "host": "laptop arm64"}
+I1216 21:08:07.140889 217095746 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1216 21:08:07.143724 217097804 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(10, generation: 1)
+{"engine": "qdrant", "version": "qdrant 1.20.4", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn", "k": 100, "ef": 200, "recall": 0.9997, "p50_ms": 3.868, "p95_ms": 4.742, "p99_ms": 5.313, "mean_ms": 3.929, "at": "2026-12-16 21:08:09", "host": "laptop arm64"}
+I1216 21:08:11.211602 217095746 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+{"engine": "qdrant", "version": "qdrant 1.20.4", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn_concurrent", "k": 10, "ef": 100, "threads": 8, "qps": 1383.4, "at": "2026-12-16 21:08:11", "host": "laptop arm64"}
+I1216 21:08:13.251831 217095746 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1216 21:08:13.257238 217098159 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(10, generation: 1)
+{"engine": "qdrant", "version": "qdrant 1.20.4", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn_filter", "filter": "finding", "k": 10, "ef": 100, "selectivity": 0.4187, "recall": 0.9933, "p50_ms": 1.834, "p95_ms": 2.315, "p99_ms": 2.735, "mean_ms": 1.868, "at": "2026-12-16 21:08:13", "host": "laptop arm64"}
+{"engine": "qdrant", "version": "qdrant 1.20.4", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn_filter", "filter": "gap", "k": 10, "ef": 100, "selectivity": 0.0516, "recall": 1.0, "p50_ms": 1.078, "p95_ms": 1.321, "p99_ms": 1.488, "mean_ms": 1.103, "at": "2026-12-16 21:08:14", "host": "laptop arm64"}
+I1216 21:08:15.307709 217095746 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+{"engine": "qdrant", "version": "qdrant 1.20.4", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "knn_filter", "filter": "gap_2024", "k": 10, "ef": 100, "selectivity": 0.0149, "recall": 1.0, "p50_ms": 0.74, "p95_ms": 0.874, "p99_ms": 1.052, "mean_ms": 0.786, "at": "2026-12-16 21:08:15", "host": "laptop arm64"}
+I1216 21:08:17.343012 217095746 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1216 21:08:19.381699 217095746 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1216 21:08:21.452573 217095746 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1216 21:08:23.485841 217095746 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1216 21:08:23.488987 217099081 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(10, generation: 1)
+I1216 21:08:25.519996 217095746 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1216 21:08:25.523551 217099190 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(10, generation: 1)
+{"engine": "qdrant", "version": "qdrant 1.20.4", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "range", "t": 0.8, "cap": 2048, "precision": 1.0, "recall": 1.0, "p50_ms": 9.523, "p95_ms": 11.289, "p99_ms": 12.565, "mean_ms": 9.561, "mode": "query_points(score_threshold=t, limit=cap)", "at": "2026-12-16 21:08:25", "host": "laptop arm64"}
+{"engine": "qdrant", "version": "qdrant 1.20.4", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "vector", "step": "vector_storage", "bytes": 530482011, "at": "2026-12-16 21:08:25", "host": "laptop arm64"}
+{"engine": "qdrant", "version": "qdrant 1.20.4", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "graph", "step": "graph_load", "unsupported": "Qdrant has no graph model", "at": "2026-12-16 21:08:25", "host": "laptop arm64"}
+{"engine": "qdrant", "version": "qdrant 1.20.4", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "hybrid", "step": "hybrid", "n": 200, "recall": 0.9982, "timeouts": 0, "p50_ms": 2.43, "p95_ms": 2.88, "p99_ms": 3.185, "mean_ms": 2.465, "at": "2026-12-16 21:08:26", "host": "laptop arm64"}
+{"engine": "qdrant", "version": "qdrant 1.20.4", "tier": "S", "mem_limit": "12g", "cpus": "8", "workload": "all", "step": "peak_memory", "peak_bytes": 1001914368, "limit_bytes": 12884901888, "at": "2026-12-16 21:08:26", "host": "laptop arm64"}
+ Container bench-qdrant Stopping 
+ Container bench-qdrant Stopped 
+ Container bench-qdrant Removing 
+ Container bench-qdrant Removed 
+ Volume docker_qdrant Removing 
+ Network docker_default Removing 
+ Volume docker_qdrant Removed 
+ Network docker_default Removed 

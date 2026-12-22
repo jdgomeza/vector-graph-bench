@@ -1,0 +1,28 @@
+[18:13:55] ids from 1376 vector files
+[18:13:55] 6,814,752 vectors; joining mirror-v2 metadata
+[18:14:47] streaming vectors + exact ground truth
+Traceback (most recent call last):
+  File "./bench/export_l.py", line 207, in <module>
+    main()
+    ~~~~^^
+  File "./bench/export_l.py", line 103, in main
+    arr /= np.linalg.norm(arr, axis=1, keepdims=True)
+ValueError: output array is read-only
+       56.64 real        64.65 user        15.23 sys
+         15692201984  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              969315  page reclaims
+               11168  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   1  messages sent
+                   1  messages received
+                   1  signals received
+               41841  voluntary context switches
+              154893  involuntary context switches
+           128720623  instructions retired
+            52304249  cycles elapsed
+            12927432  peak memory footprint
