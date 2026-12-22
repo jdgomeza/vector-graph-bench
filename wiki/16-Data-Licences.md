@@ -167,6 +167,24 @@ README credits OpenAlex (CC0) and arXiv (CC0 metadata), names the embedding mode
 that claims were machine-extracted and are left out. Releasing claim text for openly licensed papers is a
 separate, optional step.
 
+## What we published
+
+On 2026-12-22 we prepared the release on [Hugging Face](https://huggingface.co/datasets/jdgomeza/vector-graph-bench)
+with `bench/release.py`, following the table above:
+
+- **S, M, Lmini and L, without text.** Claim text, paper titles and our topic labels are dropped, and entities
+  get opaque keys (`E<gid>`). Vector files over 1 GB are split into parts, which `bench/fetch.py` joins back.
+  Every string column left was checked to hold only ids or short labels (claim kinds, filter names, topic ids).
+- **Claim text for openly licensed papers:** 221,201 claims (S: 15,723 from 3,215 arXiv papers; M: 205,478
+  from 39,672 papers), each with its source title, DOI, link and licence. The licence comes from arXiv metadata
+  for arXiv papers (CC BY 3.0/4.0, CC BY-SA 4.0, CC0, public domain). For other papers it comes from OpenAlex's
+  best open-access location, else its primary location (`cc-by`, `cc-by-sa`, `public-domain`). About 28–30% of
+  claims qualified in both tiers.
+- **Licences we chose:** CC0 1.0 for the tiers, matching OpenAlex. CC BY-SA 4.0 for the claim text, because some
+  sources are CC BY-SA and the rest (CC BY, CC0) are compatible with it.
+- **Checks:** the L vector parts equal the original file block by block, the joined M file equals the original,
+  and a Postgres rerun on the published S gave the same correctness and hybrid recall as our run.
+
 ## Sources
 
 - Licence pages fetched on 2026-12-21:

@@ -28,6 +28,9 @@ bench = [
     "redis==8.2.1",
     "surrealdb==3.0.0",
 ]
+data = [
+    "huggingface-hub==2.8.0",
+]
 gt = [
     "torch==2.15.0",
     "scipy==1.18.1",

@@ -86,6 +86,8 @@ bench/
   export.py        claim tiers: canonical Parquet + exact vector ground truth (`--from DIR` for your own data)
   export_l.py      L tier: OpenAlex paper vectors + citation graph, streamed; graph ground truth included
   synth.py         synthetic source data in the `export.py --from` format (for `mise run smoke`)
+  fetch.py         download the published tiers from Hugging Face into data/bench/
+  release.py       make a publishable copy of tiers (text columns dropped, big vector files split)
   workloads.py     graph and hybrid reference answers for claim tiers (S, M)
   run.py           harness: fresh container, load, index, query, score; one JSON line per step
   report.py        markdown tables from data/bench/results.jsonl
@@ -113,6 +115,7 @@ the published results (`duckdb`, `polars` and `numpy` are base dependencies):
 |---|---|---|
 | `bench` | `falkordb`, `httpx`, `ladybug`, `lancedb`, `pgvector`, `psycopg[binary]`, `pyarrow`, `qdrant-client`, `redis`, `surrealdb` | everything below |
 | `gt` | `torch`, `scipy` | exact ground truth in `export.py` and `export_l.py` (`scipy`: BFS and WCC in `export_l.py`) |
+| `data` | `huggingface-hub` | `fetch.py` |
 
 ## Requirements
 
@@ -140,6 +143,7 @@ the published results (`duckdb`, `polars` and `numpy` are base dependencies):
 mise trust && mise install      # Python 3.13 + uv 0.13.6
 mise run setup                  # .venv with every dependency group; mise activates it in this directory
 mise run smoke                  # synthetic 6,000-claim tier, Qdrant + Postgres end to end (Docker, a few minutes)
+mise run fetch S M              # our published tiers (see "Published data" below), then e.g. `mise run bench qdrant M`
 mise tasks                      # everything else
 ```
 
@@ -154,6 +158,7 @@ loads it for every task.
 | Task | Wraps |
 |---|---|
 | `setup` | `uv sync --group bench --group gt` |
+| `fetch <tier>… [--claim-text]` | `bench/fetch.py` |
 | `synth <dir>` | `bench/synth.py` |
 | `export <tier> --from <dir>` | `bench/export.py` |
 | `export:l` | `bench/export_l.py` (inputs from `OA_*`) |
@@ -162,10 +167,30 @@ loads it for every task.
 | `queue <tier> <mem> <engine>…` | `bench/queue.sh` |
 | `report [tier]…` | `bench/report.py` |
 | `smoke` | the sequence above |
+| `release <out> <tier>…` | `bench/release.py` |
 | `check` | `python -m compileall bench` |
 | `aws:upload`, `aws:launch`, `aws:watch`, `aws:pull` | `bench/aws/*.sh` |
 
 Arguments after the task name go to the script: `mise run bench qdrant M --mem 16g`.
+
+## Published data
+
+Our tiers are on Hugging Face at
+[jdgomeza/vector-graph-bench](https://huggingface.co/datasets/jdgomeza/vector-graph-bench), without text:
+
+| Tier | What | Size |
+|---|---|---|
+| `S` | 56,334 claim vectors, one topic's arXiv papers and their citations | 0.2 GB |
+| `M` | 678,938 claim vectors, 2.6M nodes, 12.5M edges | 2.5 GB |
+| `Lmini` | 50,000 paper vectors, a small L build for testing the L code paths | 0.2 GB |
+| `L` | 6,814,752 OpenAlex paper vectors, 25.9M papers, 176M citations | 28 GB |
+| `claim_text` | text of 221,201 S and M claims whose source paper is CC BY, CC BY-SA, CC0 or public domain | 16 MB |
+
+`mise run fetch S M Lmini L` downloads tiers into `data/bench/` and joins split vector files back into one
+`vectors.parquet`. Claim text, paper titles, our topic labels and entity names are not in the tiers; no engine
+reads them, so every result reproduces without them (we reran Postgres on the published S to check).
+`release.py` made the published copy. The dataset card and [Data licences](wiki/16-Data-Licences.md) explain
+what was left out and why. Tiers are CC0 1.0; `claim_text` is CC BY-SA 4.0 with its source named on every row.
 
 ## Data contract
 
@@ -441,7 +466,7 @@ in ways that do not change what is measured on the published tiers:
 - Dependencies are pinned in a new `pyproject.toml` to the versions used for the runs. `mise.toml` pins Python
   3.13 and uv 0.13.6, and the EC2 scripts install that uv version instead of the latest.
 - `bench/synth.py`, the `smoke` task and `BENCH_RESULTS` (where result rows go) are new, for testing the pipeline
-  without our data.
+  without our data. `bench/fetch.py` and `bench/release.py` are new, for the published tiers.
 
 ## Reading results
 

@@ -14,8 +14,8 @@ python.uv_venv_auto = "source"   # activate the .venv that `mise run setup` crea
 
 # ------------------------------------------------------------------ setup
 [tasks.setup]
-description = "Create .venv with every dependency group (bench engines + ground-truth tooling)"
-run = "uv sync --group bench --group gt"
+description = "Create .venv with every dependency group (engines, ground-truth tooling, dataset download)"
+run = "uv sync --group bench --group gt --group data"
 
 [tasks.check]
 description = "Byte-compile the harness (syntax check, no engines needed)"
@@ -25,6 +25,10 @@ run = "python -m compileall -q bench"
 [tasks.synth]
 description = "Write synthetic source parquet files: synth <dir> [--claims N] [--papers N]"
 run = "uv run python bench/synth.py"
+
+[tasks.fetch]
+description = "Download published tiers from Hugging Face: fetch S M Lmini L [--claim-text]"
+run = "uv run --group data python bench/fetch.py"
 
 [tasks.export]
 description = "Build tier files from source parquet: export <tier> --from <dir>"
@@ -63,6 +67,10 @@ run = [
     "uv run --group bench python bench/run.py postgres SMOKE --mem 4g",
     "uv run --group bench python bench/report.py SMOKE",
 ]
+
+[tasks.release]
+description = "Publishable copy of tiers (text dropped, vectors split): release <out> <tier>... [--src dir]"
+run = "uv run python bench/release.py"
 
 # ------------------------------------------------------------------ EC2 (costs money: read README first)
 [tasks."aws:upload"]
